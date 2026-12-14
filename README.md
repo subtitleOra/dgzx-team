@@ -4,6 +4,8 @@
 
 **第一次参与**　读 [首轮任务和提示词](TASKS.md)，先选一个熟悉的部位。没有 Blender 也能做资料整理和复核。
 
+**自动化试点**　见 [多工作端调度与屋面校验](AUTOMATION.md)。在原资料电脑上运行 `python tools/pilot.py`，可自动选帧、拟合、复核、补查并输出独立 Blender 对照文件。默认离线。
+
 ## 维护者开工
 
 1. 在 GitHub Desktop 使用 File → Add local repository 选择已初始化的 dgzx-team，点 Publish repository 并勾选 Keep this code private。若只有 ZIP，先解压并在该目录初始化 Git、提交文件。只发布本目录中经检查的文件，不要选上一级目录、原建模目录或素材盘。邀请成员前核对可见范围。

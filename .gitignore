@@ -5,6 +5,7 @@
 !/README.md
 !/AGENTS.md
 !/TASKS.md
+!/AUTOMATION.md
 !/baseline.json
 !/tools/*.py
 !/modules/*/build.py
