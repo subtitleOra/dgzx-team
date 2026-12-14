@@ -1,0 +1,16 @@
+# Only track the collaboration materials. Keep media outside this repo.
+*
+!*/
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/TASKS.md
+!/baseline.json
+!/tools/*.py
+!/modules/*/build.py
+!/changes/*/patch.json
+!/changes/*/evidence.md
+!/.github/ISSUE_TEMPLATE/*.md
+!/.github/pull_request_template.md
+!/.github/workflows/*.yml
+!/.gitattributes
