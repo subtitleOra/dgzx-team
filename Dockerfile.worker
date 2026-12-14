@@ -1,0 +1,67 @@
+# Sandboxed Alumni Worker Container for DGZX (东莞中学莞城本部, 2025 baseline)
+#
+# Build:
+#   docker build -f Dockerfile.worker -t dgzx-worker:latest .
+#
+# Recommended hardened run (read-only external photogrammetry & pilot.blend mounts,
+# dropped Linux capabilities, isolated writable runtime cache):
+#   docker run --rm --init \
+#     --cap-drop=ALL \
+#     --security-opt=no-new-privileges:true \
+#     -e DGZX_HUB_URL="http://host.docker.internal:18780" \
+#     -e DGZX_TOKEN="$DGZX_TOKEN" \
+#     -e DGZX_WORKER_NAME="alum-docker-01" \
+#     -e DGZX_WORK_DIR="/data/work" \
+#     -e DGZX_PILOT_BLEND="/data/pilot.blend" \
+#     -v "/host/path/to/work:/data/work:ro" \
+#     -v "/host/path/to/pilot.blend:/data/pilot.blend:ro" \
+#     -v "dgzx_worker_cache:/app/runtime/worker_cache" \
+#     dgzx-worker:latest
+
+FROM python:3.12-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    MPLBACKEND=Agg \
+    DGZX_HUB_URL="http://host.docker.internal:18780"
+
+# Install minimal headless Blender + OpenCV runtime libraries (no root SSH/sudo/shells needed)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    blender \
+    libgl1 \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
+    libgomp1 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create unprivileged alumni user for sandboxed execution
+RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin alumni
+
+WORKDIR /app
+
+# Install Python worker dependencies
+RUN pip install --no-cache-dir \
+    "httpx>=0.27" \
+    "numpy>=1.26" \
+    "opencv-python-headless>=4.10" \
+    "pillow>=10.0" \
+    "matplotlib>=3.9" \
+    "pydantic>=2.7" \
+    "pyyaml>=6.0"
+
+# Copy strictly the repo code & datum lock (never bake private data or tokens into image)
+COPY datum.json baseline.json ./
+COPY buildings ./buildings
+COPY modules ./modules
+COPY tools ./tools
+COPY dgzx_hub ./dgzx_hub
+
+RUN mkdir -p /app/runtime/worker_cache /data && chown -R alumni:alumni /app/runtime
+
+USER alumni
+
+ENTRYPOINT ["python", "-m", "dgzx_hub.worker_cli"]
+CMD ["--poll-interval", "3"]

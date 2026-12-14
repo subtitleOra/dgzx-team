@@ -1,13 +1,65 @@
 """Optional advisory stage. Prompts include numeric diagnostics only, no attached media."""
+import glob
 import json
 import os
-from pathlib import Path
+import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 OPTIONS = ["more_views", "check_datum", "need_control"]
 SCHEMA = {"type":"object", "properties":{"next":{"type":"string","enum":OPTIONS}},
           "required":["next"],"additionalProperties":False}
+
+
+def resolve_codex_exe():
+    """Auto-resolve codex.exe even when not on PATH (env -> PATH -> WindowsApps winreg -> ~/.codex)."""
+    for env_key in ("DGZX_CODEX_EXE", "CODEX_EXE"):
+        val = os.environ.get(env_key)
+        if val and Path(val).is_file():
+            return val
+    found = shutil.which("codex") or shutil.which("codex.exe")
+    if found:
+        return found
+    try:
+        import winreg
+
+        key_path = r"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages"
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path) as root:
+            idx, pkgs = 0, []
+            while True:
+                try:
+                    name = winreg.EnumKey(root, idx)
+                    idx += 1
+                    if name.startswith("OpenAI.Codex_"):
+                        pkgs.append(name)
+                except OSError:
+                    break
+            for name in sorted(pkgs, reverse=True):
+                try:
+                    with winreg.OpenKey(root, name) as sub:
+                        pkg_root, _ = winreg.QueryValueEx(sub, "PackageRootFolder")
+                        exe = Path(pkg_root) / "app" / "resources" / "codex.exe"
+                        if exe.is_file():
+                            return str(exe)
+                except OSError:
+                    continue
+    except Exception:
+        pass
+    for pattern in (
+        r"C:\Program Files\WindowsApps\OpenAI.Codex_*\app\resources\codex.exe",
+    ):
+        hits = sorted(glob.glob(pattern), reverse=True)
+        if hits:
+            return hits[0]
+    home = Path.home()
+    for cand in (
+        home / ".codex" / "plugins" / ".plugin-appserver" / "codex.exe",
+        home / ".codex" / ".sandbox-bin" / "codex.exe",
+    ):
+        if cand.is_file():
+            return str(cand)
+    return "codex"
 
 
 def recommend(prior):
@@ -25,7 +77,7 @@ def recommend(prior):
         schema = Path(directory)/"schema.json"
         schema.write_text(json.dumps(SCHEMA),encoding="utf8")
         out = Path(directory)/"decision.json"
-        cmd = ["codex","exec","--ignore-user-config","--ephemeral","--skip-git-repo-check",
+        cmd = [resolve_codex_exe(),"exec","--ignore-user-config","--ephemeral","--skip-git-repo-check",
                "-s","read-only","-m","gpt-6.3-astra","--output-schema",str(schema),"-o",str(out),"-"]
         env = os.environ.copy()
         env.pop("DGZX_TOKEN",None)

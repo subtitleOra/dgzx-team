@@ -1,0 +1,23 @@
+# DGZX (东莞中学莞城本部 · 东正路62号 · 2025 baseline) Reference Evidence Seed Feed
+# Format:
+#   <url_or_local_path> | building=<CODE> | hint_era=<YYYY-MM> | account=<name> | license=<public_ref|alumni_authorized> | note=<description>
+#
+# Verified Official WeChat Account __biz IDs:
+#   MzAwNjI2NDE2OQ==  -> 东莞中学 (官方微信公众号)
+#   MjM5MTUxMTg2MQ==  -> 东莞中学校友会
+#
+# Compliance note:
+#   Live fetches of mp.weixin.qq.com may trigger WeChat's verification gate
+#   (wappoc_appmsgcaptcha / 环境异常). The Evidence Scout NEVER bypasses or solves
+#   gates; gated URLs are logged to runtime/evidence/pending_human_capture.jsonl
+#   for human browser Ctrl+S (.mhtml / .html) import into runtime/evidence/inbox_snapshots/.
+
+# --- Track 1: Official WeChat Official Account Articles (from 精修03_图像依据与机位.md) ---
+https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDE2OQ==&mid=2650744505&idx=1&sn=f585e672cfea6a8a2c036add12ec0ee3 | building=ROOM-01 | hint_era=2021-11 | account=东莞中学 | license=public_ref | note=新教学楼正式启用：搬迁与教室实拍（左右开窗、明装风管、方形天花机、红管线、格栅灯、绿板白屏、浅色圆管桌椅）
+https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDE2OQ==&mid=2650826031&idx=1&sn=c26059518f95b9372295d2c11d1d19de | building=GYM-01 | hint_era=2026-05 | account=东莞中学 | license=public_ref | note=高中篮球班超联赛：场边低机位连拱柱廊与室外篮架实拍
+https://mp.weixin.qq.com/s?__biz=MjM5MTUxMTg2MQ==&mid=2657869033&idx=1&sn=d818a9c5bb89e05d1d6d5732f088d3a8 | building=GYM-01 | hint_era=2026-05 | account=东莞中学校友会 | license=public_ref | note=2026年校友篮球联赛总决赛暨闭幕式：看台广角与场边特写（单侧珊瑚粉座椅、双侧屏、深红幕布、浅绿篮架、反光木地板）
+
+# --- Track 3: Public Web Reprints & Official Media Reports ---
+https://www.sohu.com/a/502525204_121123813 | building=ROOM-01 | hint_era=2021-11 | account=搜狐转载(东莞中学) | license=public_ref | note=东莞中学新教学楼正式启用公开转载报道（完整图文，含新楼内外景与教室实拍）
+https://www.sohu.com/a/466282222_177239 | building=MAIN-01 | hint_era=2021-05 | account=教育莞家 | license=public_ref | note=莞中新教学楼设计访谈（教室约85m²，按10x8.5m轴线建模辅助参考）
+https://pc.nfnews.com/41/5341026.html | building=MAIN-01 | hint_era=2021-03 | account=南方+ | license=public_ref | note=新教学楼封顶报道（施工时期楼体与场地关系，仅作auxiliary_reference_only辅助参考）

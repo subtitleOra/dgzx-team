@@ -1,0 +1,388 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "dgzx-codex-handoff-2026-12-14",
+  "generated_at_utc": "2026-12-14T09:05:00Z",
+  "project": {
+    "code": "DGZX-GC",
+    "name_zh": "东莞中学（莞城本部）高精度三维重建协作项目",
+    "name_en": "Dongguan High School (Guancheng Main Campus) 3D Reconstruction Collaboration",
+    "address": "广东省东莞市莞城区东正路62号",
+    "baseline_year": 2025,
+    "aerial_baseline_month": "2025-03",
+    "south_field_renovation_month": "2025-01",
+    "repository_url": "https://github.com/subtitleOra/dgzx-team",
+    "repository_visibility": "public",
+    "release_tag": "v0.4-modeling-baseline",
+    "release_url": "https://github.com/subtitleOra/dgzx-team/releases/tag/v0.4-modeling-baseline",
+    "excluded_distractor_campuses": [
+      "东莞中学松山湖学校",
+      "东莞中学初中部",
+      "东莞中学南城学校",
+      "东华高级中学"
+    ]
+  },
+  "baseline_lock": {
+    "id": "pilot-03-5a679b9a",
+    "filename": "pilot.blend",
+    "sha256": "5a679b9a472d50ffc276bda20bab5cb6f2913a738e34251c27257cc68427096b",
+    "blender_version": "5.3.0",
+    "objects": 2816,
+    "scenes": 6,
+    "unit": "METRIC",
+    "scale_length": 1.0,
+    "axes": {
+      "east": "+X",
+      "north": "+Y",
+      "up": "+Z",
+      "handedness": "RIGHT_HANDED"
+    },
+    "campus_bounds_m": {
+      "x": [-140.0, 160.0],
+      "y": [-190.0, 160.0],
+      "z": [-6.0, 60.0]
+    },
+    "latest_full_campus_reference": {
+      "release_asset": "DGZX_JingXiu04_Smooth.blend",
+      "sha256": "bd9c16785257dbf03cf05879d9ddacfbb77ad33806e94454de8f1c63daafb67b",
+      "note": "Contains v4 Dongzheng Road overpass & twin-wing silver gymnasium roof/annex rebuild; keep pilot.blend locked for patch/datum consistency until formal baseline rotation."
+    }
+  },
+  "photogrammetry": {
+    "source_frames_selected": 583,
+    "registered_views": 573,
+    "point_count": 99138,
+    "mean_reprojection_error_px": 0.75,
+    "camera_model": "SIMPLE_RADIAL",
+    "working_resolution": [1600, 900],
+    "default_intrinsics": {
+      "f": 1146.2022368657797,
+      "cx": 800.0,
+      "cy": 450.0,
+      "k": 0.01078245409833612
+    },
+    "pose_matrix_convention": "4x4 float64: rows 0..2 = [R_world_to_cam | C_world], row 3 = [f, cx, cy, k]; camera axes +X right, +Y down, +Z forward; Blender c2w = R_w2c.T @ diag(1, -1, -1).",
+    "revision_sha256": {
+      "level.npz": "3cc747b20e0a906516159e76aa9d4684b6ce7ed47685c1c155bdbc0ce61901b6",
+      "views.npz": "ca0b169cb1029d906a3eeeacc9f76fd6b9716f2c930229ced3fdda39056b6886"
+    },
+    "scale_caveat": "Overall campus metric scale was initially estimated from sports field and track geometry without survey-grade ground control points; do not claim centimeter absolute accuracy until SCALE-01 closes."
+  },
+  "release_assets": [
+    {
+      "name": "DGZX_JingXiu04_Smooth.blend",
+      "bytes": 98111484,
+      "size_mb": 93.566,
+      "sha256": "bd9c16785257dbf03cf05879d9ddacfbb77ad33806e94454de8f1c63daafb67b",
+      "url": "https://github.com/subtitleOra/dgzx-team/releases/download/v0.4-modeling-baseline/DGZX_JingXiu04_Smooth.blend",
+      "role": "latest_smooth_campus_model_v4"
+    },
+    {
+      "name": "pilot.blend",
+      "bytes": 86247398,
+      "size_mb": 82.252,
+      "sha256": "5a679b9a472d50ffc276bda20bab5cb6f2913a738e34251c27257cc68427096b",
+      "url": "https://github.com/subtitleOra/dgzx-team/releases/download/v0.4-modeling-baseline/pilot.blend",
+      "role": "locked_collaboration_baseline_pilot_03"
+    },
+    {
+      "name": "team02-roof.blend",
+      "bytes": 101787,
+      "size_mb": 0.097,
+      "sha256": "5f00c524ea79a7dbade862cfb5d294087980fa68c969fcd7e0867f2f394ede66",
+      "url": "https://github.com/subtitleOra/dgzx-team/releases/download/v0.4-modeling-baseline/team02-roof.blend",
+      "role": "main_roof_calibration_comparison_blend"
+    },
+    {
+      "name": "dgzx-sfm-sparse-pack.zip",
+      "bytes": 63968823,
+      "size_mb": 61.005,
+      "sha256": "3518fe8351cf4c4a3781e165ee6fb35d6ef75706860e3b8436c62260db6a2517",
+      "url": "https://github.com/subtitleOra/dgzx-team/releases/download/v0.4-modeling-baseline/dgzx-sfm-sparse-pack.zip",
+      "role": "colmap_sparse_model_poses_cloud_heightmap_textures"
+    },
+    {
+      "name": "dgzx-renders-and-reports.zip",
+      "bytes": 68925105,
+      "size_mb": 65.732,
+      "sha256": "b3e2386b44ba940ad5124b272f4b61ad808b506a5acc76949564571db9f8b0c6",
+      "url": "https://github.com/subtitleOra/dgzx-team/releases/download/v0.4-modeling-baseline/dgzx-renders-and-reports.zip",
+      "role": "renders_comparison_htmls_markdown_notes_modeling_scripts"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 442,
+      "size_mb": 0.0,
+      "sha256": null,
+      "url": "https://github.com/subtitleOra/dgzx-team/releases/download/v0.4-modeling-baseline/SHA256SUMS.txt",
+      "role": "release_checksum_manifest"
+    }
+  ],
+  "modeling_evolution": [
+    {
+      "stage": "v0.1_initial",
+      "label_zh": "初版",
+      "scenes": 5,
+      "objects": 1318,
+      "materials": 78,
+      "packed_textures": 15,
+      "highlights": [
+        "573-view COLMAP global SfM (99,138 pts, 0.75px reproj) + 0.5m surface mesh",
+        "North & South campus buildings, Senior 3 2F evacuation plan (201-212), 8-bed dorm prototype, Guancheng surrounding blocks",
+        "17-view offline slider comparison HTML"
+      ]
+    },
+    {
+      "stage": "v0.2_refined",
+      "label_zh": "精修 02 + 流畅版",
+      "scenes": 6,
+      "objects": 2032,
+      "materials": 127,
+      "packed_textures": 42,
+      "cameras": 30,
+      "viewport_optimization": {
+        "triangles_before": 43030000,
+        "triangles_after": 3080000,
+        "frame_ms_before_1080p_solid": 5640.0,
+        "frame_ms_after_1080p_solid": 9.82,
+        "final_render_max_channel_diff_255": 1,
+        "gpu": "RTX 5070 Ti (OptiX)"
+      },
+      "highlights": [
+        "Added Scene 06 street-perspective comparison + skyline backdrop collection",
+        "Senior 3 1F pilotis & exterior west stairs, Jinshi Former Residence gable/upturned ridges, Green Tile Pavilion colonnade, dorm balconies/planters",
+        "Retracted grandstand off running track; introduced dual hide_viewport/hide_render proxy split"
+      ]
+    },
+    {
+      "stage": "v0.3_refined",
+      "label_zh": "精修 03 流畅版 / pilot-03-5a679b9a",
+      "scenes": 7,
+      "pilot_snapshot_scenes": 6,
+      "pilot_snapshot_objects": 2816,
+      "viewport_triangles": 3580000,
+      "frame_ms_1080p_solid": 10.94,
+      "highlights": [
+        "Added Scene 07 timeline inspection cameras (frames 32-43)",
+        "Decoupled 40 new Main Building classrooms (2F-5F, ~85 m2, 10x8.5m axes) with exposed ducts, cassette AC, red conduits, louvered lights, green board + white screen",
+        "Rebuilt Gymnasium interior from 2026 alumni league photos: single-sided coral-pink stepped seating opposite long-side crimson-curtain stage + dual side screens",
+        "Added rolled-edge aluminum gym eaves, colonnade arches, and rotatable Dongzheng Road North Gate leaves"
+      ]
+    },
+    {
+      "stage": "v0.4_refined",
+      "label_zh": "精修 04 流畅版",
+      "release_asset": "DGZX_JingXiu04_Smooth.blend",
+      "highlights": [
+        "Multi-view ray triangulation corrected Dongzheng Road overpass flat deck from ~28m down to ~13m with straight-stair -> landing -> fan-step geometry and planters",
+        "Rebuilt Gymnasium roof into twin outward-flaring curved aluminum wings with central curved trough; raised lower eave to clear colonnade",
+        "Added South swimming-pool annex curved white wall, narrow vertical windows, and roof arches",
+        "Homography-rectified 4K video (~3s) into relief.npz for west entrance raised stone sports mural & weathered canopy; reoriented entrance stairs north/south along platform"
+      ]
+    }
+  ],
+  "codex_sessions_summary": [
+    {
+      "session_short_id": "01a26f9d",
+      "title_zh": "在 Blender 中重建东莞中学",
+      "model": "gpt-6.3-astra",
+      "codex_cli_version": "0.177.4",
+      "time_range_utc": ["2026-12-13T13:35:45Z", "2026-12-14T08:10:51Z"],
+      "user_turns": 13,
+      "tool_calls": 510,
+      "workspace_placeholder": "<LOCAL_WORKSPACE>/e-dongguan-high-school-memo",
+      "outcomes": [
+        "COLMAP global SfM (573/583 views, 99,138 pts)",
+        "Delivered v0.1, v0.2, v0.2 smooth (574x viewport speedup), v0.3 smooth (Scene 07 cameras 32-43), and v0.4 smooth (overpass + twin-wing gym)"
+      ]
+    },
+    {
+      "session_short_id": "01a27380",
+      "title_zh": "协作推进东莞中学高精度重建",
+      "model": "gpt-6.3-astra",
+      "codex_cli_version": "0.177.4",
+      "time_range_utc": ["2026-12-14T07:42:11Z", "2026-12-14T08:01:31Z"],
+      "user_turns": 3,
+      "tool_calls": 55,
+      "workspace_placeholder": "<LOCAL_WORKSPACE>/github-codex-6-3astra",
+      "outcomes": [
+        "Initialized dgzx-team GitHub collaboration kit (AGENTS.md, README.md, TASKS.md, baseline.json, tools/check.py, tools/assemble.py)",
+        "Verified shared-mesh 1-of-40 instance isolation & PR conflict checks",
+        "Built 3-worker lease-fenced calibration pilot (AUTOMATION.md, tools/dispatch.py, tools/pilot.py) and detected MAIN-ROOF +1.06m..+1.11m systematic delta-Z discrepancy"
+      ]
+    }
+  ],
+  "key_decisions_and_findings": {
+    "main_roof_datum_discrepancy": {
+      "report_ref": "private/team02/report.json",
+      "pilot_base_z_m": 32.14,
+      "zones": {
+        "west": {"xy_bounds": [4, 29, 35, 48], "train_pts": 269, "holdout_pts": 70, "sfm_z_m": 33.2514, "delta_z_m": 1.1114, "holdout_after_m": 0.0352, "holdout_p90_m": 0.2864, "ncc_pairs_tested": 7, "max_ncc": 0.337},
+        "center": {"xy_bounds": [32, 69, 35, 40], "train_pts": 153, "holdout_pts": 54, "sfm_z_m": 33.2013, "delta_z_m": 1.0613, "holdout_after_m": 0.0262, "holdout_p90_m": 0.0849, "ncc_pairs_tested": 5, "max_ncc": 0.142},
+        "east": {"xy_bounds": [78, 103, 35, 48], "train_pts": 154, "holdout_pts": 56, "sfm_z_m": 33.1997, "delta_z_m": 1.0597, "holdout_after_m": 0.0732, "holdout_p90_m": 0.2977, "ncc_pairs_tested": 4, "max_ncc": 0.146}
+      },
+      "quality_gates": {
+        "datum_shift_warning_m": 0.3,
+        "datum_shift_critical_m": 0.8,
+        "holdout_p90_max_m": 0.35,
+        "dual_view_min_angle_deg": 5.0,
+        "dual_view_min_ncc": 0.35
+      },
+      "decision": "CONSERVATIVE_HOLD — All 3 slabs shift +1.06m..+1.11m while all 16 dual-view NCC checks are weak_pair (<0.35). Never auto-overwrite Main Building; keep isolated comparison outputs until SCALE-01 external metric control resolves datum vs parapet/MEP offset."
+    },
+    "shared_mesh_isolation": {
+      "classroom_hvac_lights_object": "新楼 · 空调、排管与悬吊格栅灯",
+      "shared_users": 40,
+      "gym_bleachers_object": "单侧阶梯看台 · 珊瑚色座椅与护栏",
+      "gym_bleachers_vertices": 17552,
+      "main_2f_object": "主楼 · 2层",
+      "main_2f_vertices": 14952,
+      "decision": "Never edit shared meshes directly without isolating the single target room/object; prefer independent Code-as-CAD modules under buildings/<key>/build.py."
+    },
+    "evidence_grading_rubric": {
+      "A": "Verified survey measurements or dimensioned drawings (metric calibration)",
+      "B": "Multi-view photos / COLMAP photogrammetry poses (Level 2 geometric anchor)",
+      "C": "Single photo / video frame / official article image (Level 1 visual detail)",
+      "D": "Independent cross-confirmed alumni memories (layout & furnishing aid)",
+      "E": "Reasoned AI placeholder (must be labeled unverified)"
+    },
+    "wechat_compliance_policy": "Never bypass or solve CAPTCHA or WeChat verification gates (wappoc_appmsgcaptcha / secitptpage/verify). Log gated URLs to runtime/evidence/pending_human_capture.jsonl for human Ctrl+S .mhtml/.html snapshot import, or use public media reprints."
+  },
+  "open_tasks": [
+    {
+      "code": "REF-01",
+      "module_key": "evidence_inventory",
+      "priority": "P0",
+      "title_zh": "全校同年代实拍影像清点与留出拆分",
+      "check_cameras": [],
+      "goal": "Catalog 2025-era campus photos with desensitized source IDs, era, viewpoint, visible parts, usage permissions, and gaps; reserve independent holdout batches for QA-01."
+    },
+    {
+      "code": "SCALE-01",
+      "module_key": "scale_calibration",
+      "priority": "P0",
+      "title_zh": "多区比例尺定标与独立跨度检验",
+      "check_cameras": [],
+      "goal": "Measure reliable spans across multiple zones separating calibration spans from validation spans; resolve MAIN-ROOF +1.1m delta-Z datum uncertainty."
+    },
+    {
+      "code": "MAIN-ROOF",
+      "module_key": "main_roof",
+      "priority": "P1",
+      "title_zh": "主教学楼屋面（西/中/东三区）基准核实与建模",
+      "code_module": "buildings/main_roof/build.py",
+      "target_objects": ["主楼实拍屋面", "天窗 · 水箱 · 屋面"],
+      "check_cameras": ["00_084.jpg", "00_098.jpg", "02_021.jpg", "18_026.jpg", "18_027.jpg"],
+      "goal": "Resolve systematic +1.06m..+1.11m Z discrepancy vs BASE_Z=32.14m using SCALE-01 & oblique facade evidence; pass 2x2 diagnostic overlay & Blind Critic gate."
+    },
+    {
+      "code": "MAIN-01",
+      "module_key": "main_facade",
+      "priority": "P1",
+      "title_zh": "主教学楼南立面二层开间与窗格核对",
+      "target_objects": ["主楼 · 1层", "主楼 · 2层", "主楼 · 3层", "主楼 · 4层", "主楼 · 5层", "主楼 · 6层", "主楼 · 7层"],
+      "check_cameras": ["18", "34", "43"],
+      "goal": "Verify 2F window mullion counts per bay on south facade against camera 18 and oblique images; note 主楼 · 2层 has 14,952 vertices."
+    },
+    {
+      "code": "ROOM-01",
+      "module_key": "classroom_new",
+      "priority": "P1",
+      "title_zh": "新主教学楼标准教室室内细部对齐",
+      "target_objects": ["新楼 · 空调、排管与悬吊格栅灯", "课室陈设 · 类推"],
+      "check_cameras": ["32", "33", "34"],
+      "goal": "Confirm target room instance suffix (40 shared users!) and align louvered lights, exposed ducts, square cassette AC, and window mullions against 2021-11 inauguration photos."
+    },
+    {
+      "code": "GYM-01",
+      "module_key": "gymnasium",
+      "priority": "P1",
+      "title_zh": "南区体育馆看台级数、护栏转折与外壳核对",
+      "target_objects": ["单侧阶梯看台 · 珊瑚色座椅与护栏", "体育馆 · 双层银色屋盖与中脊", "体育馆 · 玻璃幕墙与环柱"],
+      "check_cameras": ["35", "36", "37", "38", "39", "40"],
+      "goal": "Verify bleacher tier count, stair/railing turns, blind spots, and exterior profile against 2026 league photos & aerial orbit; coordinate with v4 twin-wing roof & annex updates."
+    },
+    {
+      "code": "QA-01",
+      "module_key": "independent_qa",
+      "priority": "P1",
+      "title_zh": "独立留出视角盲审复核",
+      "check_cameras": [],
+      "goal": "Blind-check new geometry on holdout views not used for fitting; report pixel/metric residuals, applicable era, and PASS/REJECT/NEED_EVIDENCE verdict."
+    }
+  ],
+  "secondary_campus_zones": [
+    "SENIOR-01",
+    "HISTORIC-01",
+    "DORM-01",
+    "SCI-01",
+    "LIB-01",
+    "GATE-01",
+    "FIELD-01"
+  ],
+  "verified_sources": {
+    "official_wechat_biz": [
+      {"biz": "MzAwNjI2NDE2OQ==", "account_zh": "东莞中学", "tier": "official"},
+      {"biz": "MjM5MTUxMTg2MQ==", "account_zh": "东莞中学校友会", "tier": "official_alumni"},
+      {"biz": "Mzg3NzU3MjA3Ng==", "account_zh": "莞校晓灵通", "tier": "secondary_section1_only"}
+    ],
+    "curated_urls": [
+      {"url": "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDE2OQ==&mid=2650798620&idx=1&sn=abcd3bb5abad167f231f6abfa14ec121", "era": "2025", "building": "REF-01", "note": "2025校园开放日南北区地图与楼层用途"},
+      {"url": "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDE2OQ==&mid=2650775166&idx=1&sn=3442b94594a6546fa50b2b8b3b0e2f2a", "era": "2024", "building": "HISTORIC-01", "note": "2024校园开放日校内地标"},
+      {"url": "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDE2OQ==&mid=2650744505&idx=1&sn=f585e672cfea6a8a2c036add12ec0ee3", "era": "2021-11", "building": "ROOM-01", "note": "新教学楼正式启用实拍"},
+      {"url": "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDE2OQ==&mid=2650826031&idx=1&sn=c26059518f95b9372295d2c11d1d19de", "era": "2026-05", "building": "GYM-01", "note": "高中篮球班超联赛场边柱廊与室外篮架"},
+      {"url": "https://mp.weixin.qq.com/s?__biz=MjM5MTUxMTg2MQ==&mid=2657869033&idx=1&sn=d818a9c5bb89e05d1d6d5732f088d3a8", "era": "2026-05", "building": "GYM-01", "note": "2026校友篮球联赛总决赛看台与内场"},
+      {"url": "https://www.sohu.com/a/502525204_121123813", "era": "2021-11", "building": "ROOM-01", "note": "新教学楼启用公开转载"},
+      {"url": "https://www.sohu.com/a/466282222_177239", "era": "2021-05", "building": "MAIN-01", "note": "新教学楼设计访谈（教室约85m2）"},
+      {"url": "https://pc.nfnews.com/41/5341026.html", "era": "2021-03", "building": "MAIN-01", "note": "新教学楼封顶（辅助参考）"},
+      {"url": "https://www.dg.gov.cn/zwgk/ggqsydwxxgk/jy/content/post_3974749.html", "era": "current", "building": "HISTORIC-01", "note": "东莞市政府学校概况与进士故居"},
+      {"url": "https://static.nfnews.com/content/202506/05/c11367331.html", "era": "2025-06", "building": "DORM-01", "note": "2025招生答疑校园设施与宿舍配置"},
+      {"url": "https://pc.nfnews.com/3181/2225283.html", "era": "current", "building": "HISTORIC-01", "note": "绿瓦楼与东正报功祠历史建筑形制"}
+    ]
+  },
+  "guardrails": [
+    "NEVER modify world origin, METRIC unit system, scale_length (1.0), terrain, or calibrated camera poses.",
+    "NEVER move cameras to mask geometry discrepancies.",
+    "NEVER overwrite pilot.blend or run legacy full-campus overwrite build scripts.",
+    "ALWAYS inspect mesh.users before editing shared meshes (e.g., 40 classroom HVAC/light instances).",
+    "ALWAYS keep calibration/fitting points strictly separate from holdout verification points/views.",
+    "NEVER claim centimeter absolute accuracy without Grade A survey/dimensioned drawing control.",
+    "NEVER bypass or solve CAPTCHAs or anti-bot gates (including WeChat verification pages).",
+    "NEVER commit raw media, un-desensitized human photos, EXIF/GPS metadata, secrets, tokens, or runtime/ databases to the public repository."
+  ],
+  "quickstart_commands": {
+    "clone": "git clone https://github.com/subtitleOra/dgzx-team.git",
+    "verify_baseline_sha256_ps": "Get-FileHash -Algorithm SHA256 -LiteralPath ..\\private\\pilot.blend",
+    "check_repo": "python tools/check.py",
+    "assemble_dry_run": "& \"<LOCAL_BLENDER>\" -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/assemble.py -- ..\\private\\pilot.blend",
+    "offline_roof_pilot": "python tools/pilot.py --work \"<LOCAL_WORKSPACE>\\work\" --blender \"<LOCAL_BLENDER>\" --out \"<LOCAL_WORKSPACE>\\private\\run-01\"",
+    "start_hub_ps": ".\\start_hub.ps1",
+    "ssh_tunnel": "ssh -N -L 127.0.0.1:18780:127.0.0.1:18780 <HUB_SSH_TARGET>",
+    "start_worker_dry_ps": ".\\start_worker.ps1 -HubUrl \"http://127.0.0.1:18780\" -WorkerName \"alum-node01\" -Token \"<HUB_TOKEN>\"",
+    "start_worker_codex_ps": ".\\start_worker.ps1 -HubUrl \"http://127.0.0.1:18780\" -WorkerName \"alum-node01\" -Token \"<HUB_TOKEN>\" -UseCodex",
+    "evidence_import_snapshot": "python -m dgzx_hub.evidence.pipeline import-snapshot \"<LOCAL_WORKSPACE>\\inbox\\article.mhtml\" --building GYM-01 --era 2026-05",
+    "astra_loop_dry_run": "python -m dgzx_hub.astra.loop --building MAIN-ROOF --hub http://127.0.0.1:18780 --token \"<HUB_TOKEN>\" --dry-run",
+    "codex_readonly_critic": "codex exec -m gpt-6.3-astra -s read-only --ephemeral --json --output-schema review.schema.json -o review_result.json -i diagnostic_quad.png \"请按 AGENTS.md 与 QA-01 盲审附图并输出结构化结论。\""
+  },
+  "starter_prompts": [
+    {
+      "id": "context_bootstrap",
+      "role": "Any Alumnus / New Codex Session",
+      "prompt_zh": "请先阅读 AGENTS.md、datum.json、docs/codex-handoff/HANDOFF_CONTEXT.md 与 docs/codex-handoff/CODEX_COLLAB_PACK.json。确认当前锁定基线 pilot-03-5a679b9a、坐标系不变量、A-E 证据分级与 MAIN-ROOF +1.1m ΔZ 保守闸门后，列出我准备认领任务的前置检查项与拟修改文件清单，暂不直接修改基线模型。"
+    },
+    {
+      "id": "building_refinement",
+      "role": "Building Module Builder (GYM-01 / MAIN-01 / ROOM-01)",
+      "prompt_zh": "请阅读 AGENTS.md、TASKS.md、datum.json 与 docs/codex-handoff/PROVENANCE_AND_SOURCES.md，按 <TASK_CODE> 推进东莞中学（莞城本部 · 2025 基线）局部高精度重建。先按脱敏来源编号和年代列出可见构件、盲区与证据冲突；检查目标对象全名、顶点数及共享网格用户数（警惕 40 实例共享或单网格 17,552 顶点冲突）。仅在 changes/<TASK_CODE>/ 或 buildings/<module_key>/build.py 输出非破坏性改动，保持世界坐标与已标定相机不动，运行 python tools/check.py 并提供前后对照与留出视角复核步骤。"
+    },
+    {
+      "id": "datum_and_scale_calibration",
+      "role": "Photogrammetry & Scale Calibrator (SCALE-01 / MAIN-ROOF)",
+      "prompt_zh": "请阅读 datum.json、docs/codex-handoff/HANDOFF_CONTEXT.md 与 team02 屋面校准结果（西/中/东三区相对 32.14m 存在 +1.06m~+1.11m 系统性 ΔZ，且 16 组双视角纹理 NCC 均为 weak_pair）。请按 SCALE-01 方案梳理全校可独立验证的已知尺度边（严格分离定标边与验证边），并在不覆盖主楼和 pilot.blend 的前提下设计主楼立面与屋面高程交叉验证实验。"
+    },
+    {
+      "id": "blind_critic_qa",
+      "role": "Fresh-Context Independent Blind Critic (QA-01)",
+      "prompt_zh": "你作为无构建历史上下文的独立盲审员（read-only），请依据 AGENTS.md 与 docs/codex-handoff/PROVENANCE_AND_SOURCES.md 审核本次提交的 2x2 诊断叠加图、evidence.md 与留出视角实拍。逐项核查：1) 是否属于东莞中学莞城本部 2025 基线；2) 是否存在移动相机掩饰几何误差或混用年代；3) 是否触发 ΔZ 漂移或碰撞闸门；4) 给出 PASS / REJECT / NEED_EVIDENCE 结论与缺陷清单。"
+    }
+  ]
+}

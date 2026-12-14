@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0",
+  "campus": {
+    "code": "DGZX-GC",
+    "name_zh": "东莞中学（莞城本部）",
+    "name_en": "Dongguan High School (Guancheng Main Campus)",
+    "address": "广东省东莞市莞城区东正路62号",
+    "baseline_year": 2025,
+    "coordinate_system": {
+      "unit": "METRIC",
+      "scale_length": 1.0,
+      "up_axis": "+Z",
+      "east_axis": "+X",
+      "north_axis": "+Y",
+      "handedness": "RIGHT_HANDED",
+      "campus_bounds_xy": {
+        "x_min": -140.0,
+        "x_max": 160.0,
+        "y_min": -190.0,
+        "y_max": 160.0
+      },
+      "campus_bounds_z": {
+        "z_min": -6.0,
+        "z_max": 60.0
+      },
+      "invariants": [
+        "Never alter world origin, unit system (METRIC), or scale_length (1.0).",
+        "Never move or re-fit calibrated cameras to mask geometry errors.",
+        "Keep pilot.blend read-only; write modular geometry to buildings/<code>/build.py or modules/<CODE>/build.py."
+      ]
+    }
+  },
+  "baseline_blend": {
+    "id": "pilot-03-5a679b9a",
+    "sha256": "5a679b9a472d50ffc276bda20bab5cb6f2913a738e34251c27257cc68427096b",
+    "blender_version": "5.3.0",
+    "objects": 2816,
+    "scenes": 6,
+    "unit": "METRIC",
+    "scale_length": 1.0
+  },
+  "photogrammetry": {
+    "camera_model": "SIMPLE_RADIAL",
+    "image_width": 1600,
+    "image_height": 900,
+    "point_count": 99138,
+    "registered_views": 573,
+    "revision": {
+      "level_npz_sha256": "3cc747b20e0a906516159e76aa9d4684b6ce7ed47685c1c155bdbc0ce61901b6",
+      "views_npz_sha256": "ca0b169cb1029d906a3eeeacc9f76fd6b9716f2c930229ced3fdda39056b6886"
+    },
+    "default_intrinsics": {
+      "f": 1146.2022368657797,
+      "cx": 800.0,
+      "cy": 450.0,
+      "k": 0.01078245409833612
+    },
+    "pose_matrix_convention": "4x4 float64: rows 0..2 = [R_world_to_cam | C_world], row 3 = [f, cx, cy, k]; camera axes +X right, +Y down, +Z forward."
+  },
+  "quality_gates": {
+    "datum_shift_warning_m": 0.30,
+    "datum_shift_critical_m": 0.80,
+    "holdout_median_target_m": 0.15,
+    "holdout_p90_max_m": 0.35,
+    "bbox_collision_margin_m": 0.25,
+    "holdout_tile_size_m": 3.0,
+    "train_min_points": 30,
+    "holdout_min_points": 15,
+    "dual_view_min_angle_deg": 5.0,
+    "dual_view_min_ncc": 0.35
+  },
+  "structural_reference_elevations": {
+    "ground_campus_z": 0.0,
+    "main_building_1f_top_z": 4.60,
+    "main_building_2f_slab_z": 4.04,
+    "main_building_2f_top_z": 9.15,
+    "main_building_6f_slab_z": 22.24,
+    "main_building_7f_slab_z": 27.13,
+    "main_roof_pilot_slab_z": 32.14,
+    "main_roof_sfm_observed_median_z": 33.22,
+    "main_roof_known_systematic_shift_m": 1.08,
+    "main_roof_search_band_z": [29.0, 36.0]
+  },
+  "buildings": {
+    "MAIN-ROOF": {
+      "code": "MAIN-ROOF",
+      "module_key": "main_roof",
+      "name_zh": "主教学楼屋面（西/中/东三区）",
+      "collection_name": "01 北区 · 主教学楼",
+      "target_objects": [
+        "主楼实拍屋面",
+        "天窗 · 水箱 · 屋面"
+      ],
+      "bbox": [-1.11, 108.11, 32.14, 56.70, 29.0, 39.13],
+      "reference_z": 32.14,
+      "z_search_band": [29.0, 36.0],
+      "preferred_view_mode": "nadir",
+      "zones": {
+        "west": {
+          "xy_bounds": [4.0, 29.0, 35.0, 48.0],
+          "pilot_z": 32.14,
+          "sfm_observed_z": 33.2514,
+          "known_delta_z": 1.1114
+        },
+        "center": {
+          "xy_bounds": [32.0, 69.0, 35.0, 40.0],
+          "pilot_z": 32.14,
+          "sfm_observed_z": 33.2013,
+          "known_delta_z": 1.0613
+        },
+        "east": {
+          "xy_bounds": [78.0, 103.0, 35.0, 48.0],
+          "pilot_z": 32.14,
+          "sfm_observed_z": 33.1997,
+          "known_delta_z": 1.0597
+        }
+      },
+      "check_cameras": ["00_084.jpg", "00_098.jpg", "02_021.jpg", "18_026.jpg", "18_027.jpg"],
+      "notes": "Team02 calibration detected systematic +1.06m to +1.11m elevation offset relative to pilot BASE_Z=32.14m across west/center/east slabs; datum_shift gate MUST flag this drift."
+    },
+    "MAIN-01": {
+      "code": "MAIN-01",
+      "module_key": "main_facade",
+      "name_zh": "主教学楼南立面与主体（1F-7F）",
+      "collection_name": "01 北区 · 主教学楼",
+      "target_objects": [
+        "主楼 · 1层",
+        "主楼 · 2层",
+        "主楼 · 3层",
+        "主楼 · 4层",
+        "主楼 · 5层",
+        "主楼 · 6层",
+        "主楼 · 7层"
+      ],
+      "bbox": [-1.02, 108.12, 28.07, 52.66, 0.01, 33.26],
+      "reference_z": 32.14,
+      "z_search_band": [0.0, 36.0],
+      "preferred_view_mode": "oblique",
+      "check_cameras": ["18", "34", "43"],
+      "notes": "主楼 · 2层 has 14,952 vertices; verify south facade 2F window mullions per bay against camera 18 and oblique aerial/ground refs."
+    },
+    "ROOM-01": {
+      "code": "ROOM-01",
+      "module_key": "classroom_new",
+      "name_zh": "新主教学楼标准教室（室内细部）",
+      "collection_name": "13 · 新楼实拍校订",
+      "target_objects": [
+        "新楼 · 空调、排管与悬吊格栅灯",
+        "课室陈设 · 类推"
+      ],
+      "bbox": [3.12, 102.88, 35.25, 43.65, 4.04, 22.24],
+      "reference_z": 4.04,
+      "z_search_band": [4.0, 23.0],
+      "preferred_view_mode": "interior",
+      "check_cameras": ["32", "33", "34"],
+      "notes": "新楼 · 空调、排管与悬吊格栅灯 shares mesh across 40 instances; verify exact classroom suffix before editing."
+    },
+    "GYM-01": {
+      "code": "GYM-01",
+      "module_key": "gymnasium",
+      "name_zh": "南区体育馆（含看台、屋盖与泳池附馆）",
+      "collection_name": "07 南区 · 体育馆",
+      "target_objects": [
+        "体育馆 · 双层银色屋盖与中脊",
+        "体育馆 · 玻璃幕墙与环柱",
+        "体育馆 · 玻璃入口与屋脊收边",
+        "单侧阶梯看台 · 珊瑚色座椅与护栏"
+      ],
+      "bbox": [51.78, 118.78, -164.00, -70.77, 0.00, 35.88],
+      "reference_z": 24.0,
+      "z_search_band": [0.0, 36.5],
+      "preferred_view_mode": "oblique",
+      "check_cameras": ["35", "36", "37", "38", "39", "40"],
+      "notes": "单侧阶梯看台 · 珊瑚色座椅与护栏 is a single 17,552-vertex mesh; exterior colonnade & roof ribs cross-checked via aerial & 2026 basketball league photos."
+    },
+    "SENIOR-01": {
+      "code": "SENIOR-01",
+      "module_key": "senior_building",
+      "name_zh": "北区高三教学楼",
+      "collection_name": "02 北区 · 高三教学楼",
+      "target_objects": ["高三 1F · 按二层类推", "高三 2F · 按疏散图分隔"],
+      "bbox": [-84.22, -16.83, 41.09, 68.35, -0.16, 24.55],
+      "reference_z": 22.0,
+      "z_search_band": [0.0, 26.0],
+      "preferred_view_mode": "oblique",
+      "check_cameras": [],
+      "notes": "North campus Senior 3 teaching building west of Main Building."
+    },
+    "HISTORIC-01": {
+      "code": "HISTORIC-01",
+      "module_key": "historic_courtyard",
+      "name_zh": "北区历史建筑与庭院（绿瓦楼、报功祠）",
+      "collection_name": "04 北区 · 历史建筑与庭院",
+      "target_objects": ["绿瓦楼 · 南栋", "绿瓦楼 · 中栋", "绿瓦楼 · 北栋", "东正报功祠 · 两层"],
+      "bbox": [-74.92, 109.07, 60.00, 105.80, 0.00, 14.00],
+      "reference_z": 12.0,
+      "z_search_band": [0.0, 16.0],
+      "preferred_view_mode": "oblique",
+      "check_cameras": [],
+      "notes": "Historic Green Tile Pavilion complex and Dongzheng Baogong Temple courtyard."
+    },
+    "DORM-01": {
+      "code": "DORM-01",
+      "module_key": "dorm_canteen",
+      "name_zh": "南区学生宿舍（A/B/C/D栋）与饭堂",
+      "collection_name": "05 南区 · 宿舍及饭堂",
+      "target_objects": ["ABC · 实拍花槽墙面", "宿舍基座 · 饭堂两层推定"],
+      "bbox": [-102.90, -47.88, -114.90, -13.44, 0.00, 37.11],
+      "reference_z": 35.0,
+      "z_search_band": [0.0, 38.0],
+      "preferred_view_mode": "oblique",
+      "check_cameras": [],
+      "notes": "South campus student dormitories A-D and canteen plinth."
+    },
+    "SCI-01": {
+      "code": "SCI-01",
+      "module_key": "science_hall",
+      "name_zh": "科学馆与天文台楼",
+      "collection_name": "03 北区 · 教学辅助与活动",
+      "target_objects": ["科学馆 · 天文台楼", "科学馆 · 实验室", "科学馆 · 西翼"],
+      "bbox": [4.84, 106.17, 105.52, 121.93, 0.01, 28.17],
+      "reference_z": 24.0,
+      "z_search_band": [0.0, 30.0],
+      "preferred_view_mode": "oblique",
+      "check_cameras": [],
+      "notes": "North campus Science Hall and Observatory."
+    },
+    "LIB-01": {
+      "code": "LIB-01",
+      "module_key": "library",
+      "name_zh": "图书馆",
+      "collection_name": "03 北区 · 教学辅助与活动",
+      "target_objects": ["图书馆 · 主阅览室", "图书馆 · 东翼", "图书馆 · 南翼"],
+      "bbox": [-12.16, 13.16, 66.62, 93.88, 0.01, 17.55],
+      "reference_z": 16.0,
+      "z_search_band": [0.0, 19.0],
+      "preferred_view_mode": "oblique",
+      "check_cameras": [],
+      "notes": "North campus Library."
+    },
+    "GATE-01": {
+      "code": "GATE-01",
+      "module_key": "north_gate",
+      "name_zh": "东正路北门与人行天桥",
+      "collection_name": "08 东正路 · 校门与街景",
+      "target_objects": ["南北校门 · 题字与旗帜", "人行天桥与两侧踏步"],
+      "bbox": [-25.0, 35.0, -12.0, 18.0, 0.0, 12.0],
+      "reference_z": 0.0,
+      "z_search_band": [0.0, 14.0],
+      "preferred_view_mode": "oblique",
+      "check_cameras": ["41", "42"],
+      "notes": "Dongzheng Road North Gate with street-side school inscription and rotatable double leaves."
+    },
+    "FIELD-01": {
+      "code": "FIELD-01",
+      "module_key": "south_field",
+      "name_zh": "南区操场（2025年1月新完工）",
+      "collection_name": "06 南区 · 操场",
+      "target_objects": ["六道环形跑道 · 八道直道与足球场", "篮球场 · 半场 · 排球与网球"],
+      "bbox": [-44.50, 50.00, -181.59, -9.49, 0.00, 4.22],
+      "reference_z": 0.0,
+      "z_search_band": [-1.0, 5.0],
+      "preferred_view_mode": "nadir",
+      "check_cameras": [],
+      "notes": "South sports field renovated by Jan 2025; reject pre-2025 field imagery as non-baseline."
+    },
+    "REF-01": {
+      "code": "REF-01",
+      "module_key": "evidence_inventory",
+      "name_zh": "全校同年代实拍影像清点与留出拆分",
+      "collection_name": "01 · 莞中全景",
+      "target_objects": [],
+      "bbox": [-140.0, 160.0, -190.0, 160.0, 0.0, 45.0],
+      "reference_z": 0.0,
+      "z_search_band": [-2.0, 50.0],
+      "preferred_view_mode": "oblique",
+      "check_cameras": [],
+      "notes": "Campus-wide 2025 photo inventory and independent verifier holdout partition."
+    },
+    "SCALE-01": {
+      "code": "SCALE-01",
+      "module_key": "scale_calibration",
+      "name_zh": "多区比例尺定标与独立跨度检验",
+      "collection_name": "01 · 莞中全景",
+      "target_objects": [],
+      "bbox": [-140.0, 160.0, -190.0, 160.0, 0.0, 45.0],
+      "reference_z": 0.0,
+      "z_search_band": [-2.0, 50.0],
+      "preferred_view_mode": "nadir",
+      "check_cameras": [],
+      "notes": "Multi-zone metric scale verification; separate calibration spans from validation spans."
+    },
+    "QA-01": {
+      "code": "QA-01",
+      "module_key": "independent_qa",
+      "name_zh": "独立留出视角盲审复核",
+      "collection_name": "01 · 莞中全景",
+      "target_objects": [],
+      "bbox": [-140.0, 160.0, -190.0, 160.0, 0.0, 45.0],
+      "reference_z": 0.0,
+      "z_search_band": [-2.0, 50.0],
+      "preferred_view_mode": "oblique",
+      "check_cameras": [],
+      "notes": "Independent blind verification across holdout views and era alignment."
+    }
+  }
+}

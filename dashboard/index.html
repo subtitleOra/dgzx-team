@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DGZX 2025 · 东莞中学莞城本部数字重建协作平台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Subtle Blueprint Coordinate Backdrop -->
+  <div class="cad-backdrop" aria-hidden="true"></div>
+
+  <!-- Top Mission Control Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+          <rect x="2.5" y="2.5" width="23" height="23" rx="3" stroke="currentColor" stroke-width="1.5" />
+          <path d="M2.5 14H25.5M14 2.5V25.5" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+          <polygon points="8,19 14,7 20,19" stroke="#38bdf8" stroke-width="1.7" fill="rgba(56,189,248,0.14)" />
+          <circle cx="14" cy="15.5" r="1.6" fill="#38bdf8" />
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-title-row">
+          <h1 class="brand-title">DGZX 东莞中学莞城本部</h1>
+          <span class="badge badge-mono badge-accent" id="hdr-baseline-year">2025 现状基线</span>
+        </div>
+        <div class="brand-sub">
+          <span id="hdr-baseline-id" class="mono">pilot-03-5a679b9a</span>
+          <span class="sep">·</span>
+          <span>6.3 Astra 多智能体三维重建与实拍核验平台</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="主功能导航">
+      <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="overview" id="tab-btn-overview">
+        <svg class="tab-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+          <polygon points="3,6 10,2.5 17,6 17,14 10,17.5 3,14" />
+          <path d="M10 2.5V17.5M3 6L10 9.5L17 6" />
+        </svg>
+        <span>总览地图</span>
+        <kbd class="tab-kbd">1</kbd>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="workers" id="tab-btn-workers">
+        <svg class="tab-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="2.5" y="3" width="15" height="5" rx="1.2" />
+          <rect x="2.5" y="12" width="15" height="5" rx="1.2" />
+          <circle cx="5.5" cy="5.5" r="0.9" fill="currentColor" />
+          <circle cx="5.5" cy="14.5" r="0.9" fill="currentColor" />
+        </svg>
+        <span>算力与任务</span>
+        <span class="tab-count" id="tab-count-tasks">0</span>
+        <kbd class="tab-kbd">2</kbd>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="evidence" id="tab-btn-evidence">
+        <svg class="tab-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="2.5" y="3.5" width="15" height="13" rx="1.5" />
+          <circle cx="7" cy="8" r="1.4" />
+          <path d="M3 14.5L7.5 10.5L11 13.5L14 10.8L17 14" />
+        </svg>
+        <span>证据池</span>
+        <span class="tab-count" id="tab-count-evidence">0</span>
+        <kbd class="tab-kbd">3</kbd>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="submissions" id="tab-btn-submissions">
+        <svg class="tab-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M10 2.5L16.8 5.5V10.5C16.8 14.2 13.9 16.9 10 18C6.1 16.9 3.2 14.2 3.2 10.5V5.5L10 2.5Z" />
+          <path d="M7.2 10.2L9.2 12.2L13 8.2" />
+        </svg>
+        <span>审核闸门</span>
+        <span class="tab-count is-warn" id="tab-count-submissions">0</span>
+        <kbd class="tab-kbd">4</kbd>
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="conn-pill" id="conn-pill" title="实时事件连接状态">
+        <span class="status-dot" id="conn-dot"></span>
+        <span id="conn-text">连接中…</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-refresh-all" title="立即刷新全站数据">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M16.5 10A6.5 6.5 0 1 1 14.4 5.2" />
+          <polyline points="14.5 2.5 14.8 5.6 11.7 5.9" />
+        </svg>
+        <span>刷新</span>
+      </button>
+      <button class="btn btn-secondary btn-sm" id="btn-open-join">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M7 13L3.5 9.5L7 6M13 6L16.5 9.5L13 13M11.2 4.5L8.8 14.5" />
+        </svg>
+        <span>校友接入指南</span>
+      </button>
+      <button class="btn btn-ghost btn-sm" id="btn-open-auth" title="配置 API Bearer 令牌与 Hub 地址">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="4" y="9" width="12" height="8" rx="1.5" />
+          <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+        </svg>
+        <span id="auth-btn-label">令牌</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- Global KPI Strip -->
+    <section class="kpi-strip" aria-label="核心运行指标">
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">建筑重建总进度</span>
+          <span class="kpi-tag mono" id="kpi-buildings-ratio">-- / --</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value mono" id="kpi-coverage-avg">--%</span>
+          <span class="kpi-sub" id="kpi-buildings-sub">加载建筑台账…</span>
+        </div>
+        <div class="kpi-meter" aria-hidden="true">
+          <div class="kpi-meter-fill" id="kpi-coverage-bar" style="width: 0%"></div>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">在线校友算力节点</span>
+          <span class="badge badge-astra">gpt-6.3-astra</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value mono" id="kpi-workers-online">0</span>
+          <span class="kpi-sub" id="kpi-workers-sub">Astra 就绪 0 · 总注册 0</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">待处理 / 运行中任务</span>
+          <span class="kpi-tag mono" id="kpi-tasks-done">已完成 0</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value mono" id="kpi-tasks-active">0</span>
+          <span class="kpi-sub" id="kpi-tasks-sub">待领 0 · 运行 0 · 阻塞 0</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">已核验实拍证据</span>
+          <span class="kpi-tag mono" id="kpi-evidence-total">总入池 0</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value mono" id="kpi-evidence-verified">0</span>
+          <span class="kpi-sub" id="kpi-evidence-sub">航拍 0 · 公众号 0 · 全网 0</span>
+        </div>
+      </article>
+
+      <article class="kpi-card kpi-card-interactive" id="kpi-card-submissions" role="button" tabindex="0" title="点击进入审核闸门">
+        <div class="kpi-head">
+          <span class="kpi-label">待审核候选版本</span>
+          <span class="kpi-tag mono" id="kpi-submissions-gate">盲审闸门</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value mono" id="kpi-submissions-pending">0</span>
+          <span class="kpi-sub" id="kpi-submissions-sub">点击核验 2x2 诊断图</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: OVERVIEW (Campus Map + Building Inspector + Telemetry) -->
+    <!-- ============================================================ -->
+    <section class="tab-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+      <div class="overview-grid">
+        <!-- Interactive 2D CAD Campus Map -->
+        <div class="cad-card map-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="cad-index mono">MAP-01</span>
+              <div>
+                <h2 class="card-title">东莞中学莞城本部 · 2D 校园重建平面总图</h2>
+                <p class="card-desc">点击任意建筑多边形查看点云残差、高程漂移（ΔZ）警告并一键派发 6.3 Astra 任务</p>
+              </div>
+            </div>
+            <div class="map-toolbar">
+              <label class="toggle-chip" title="显示或隐藏高程基准告警标记">
+                <input type="checkbox" id="map-toggle-datum" checked />
+                <span>ΔZ 告警</span>
+              </label>
+              <label class="toggle-chip" title="显示建筑名称与覆盖率标签">
+                <input type="checkbox" id="map-toggle-labels" checked />
+                <span>标注</span>
+              </label>
+              <div class="btn-group">
+                <button class="btn btn-icon btn-ghost" id="map-zoom-in" title="放大平面图">+</button>
+                <button class="btn btn-icon btn-ghost" id="map-zoom-out" title="缩小平面图">−</button>
+                <button class="btn btn-ghost btn-xs" id="map-zoom-reset" title="复位全校视角">复位</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-viewport" id="map-viewport">
+            <!-- CAD Corner Crosshairs -->
+            <span class="cad-corner tl" aria-hidden="true"></span>
+            <span class="cad-corner tr" aria-hidden="true"></span>
+            <span class="cad-corner bl" aria-hidden="true"></span>
+            <span class="cad-corner br" aria-hidden="true"></span>
+
+            <!-- North Arrow & Scale HUD -->
+            <div class="map-hud map-hud-tl">
+              <span class="mono" id="map-datum-badge">DATUM: METRIC · BASE_Z 32.14m</span>
+            </div>
+            <div class="map-hud map-hud-tr">
+              <div class="compass-chip" title="正北方向">
+                <span class="mono">N</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+                  <path d="M8 2L11.5 13L8 10.6L4.5 13L8 2Z" fill="#38bdf8" />
+                </svg>
+              </div>
+            </div>
+            <div class="map-hud map-hud-bl">
+              <span class="mono" id="map-cursor-coords">X: — &nbsp; Y: —</span>
+            </div>
+            <div class="map-hud map-hud-br">
+              <div class="map-legend">
+                <span class="legend-item"><i class="dot dot-verified"></i>已达标 ≥80%</span>
+                <span class="legend-item"><i class="dot dot-progress"></i>建模/拟合中</span>
+                <span class="legend-item"><i class="dot dot-datum"></i>ΔZ 基准漂移警告</span>
+                <span class="legend-item"><i class="dot dot-pending"></i>待启动/缺证据</span>
+              </div>
+            </div>
+
+            <svg id="campus-svg" class="campus-svg" viewBox="0 0 900 580" role="img" aria-label="东莞中学莞城本部交互式校园建筑平面图"></svg>
+
+            <div class="map-empty-state is-hidden" id="map-empty">
+              <p class="empty-title">暂无建筑平面数据</p>
+              <p class="empty-desc">等待 Hub 后端 `/api/overview` 返回校园建筑多边形坐标。</p>
+            </div>
+          </div>
+
+          <!-- Quick Building Selector Ribbon -->
+          <div class="building-ribbon" id="building-ribbon" aria-label="建筑快速切换"></div>
+        </div>
+
+        <!-- Right Drawer: Selected Building Inspector -->
+        <aside class="cad-card inspector-drawer" id="building-drawer" aria-label="建筑详情检查器">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="cad-index mono" id="drawer-code">SELECT</span>
+              <div>
+                <h2 class="card-title" id="drawer-name">建筑几何与证据检查器</h2>
+                <p class="card-desc" id="drawer-subtitle">在左侧平面图点击建筑查看实时精度与控制操作</p>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-xs is-hidden" id="drawer-clear-btn">取消选中</button>
+          </div>
+
+          <div class="drawer-body" id="drawer-body">
+            <div class="empty-state compact">
+              <div class="empty-icon">⌖</div>
+              <p class="empty-title">请选择一栋建筑</p>
+              <p class="empty-desc">点击平面图多边形或下方快捷标签，即可检视点云保留集残差、ΔZ 高程警告并派发 Astra 任务。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Lower Overview Strip: Datum & Environment Health + Recent Audit Events -->
+      <div class="overview-bottom-grid">
+        <div class="cad-card">
+          <div class="card-header compact">
+            <div class="card-title-group">
+              <span class="cad-index mono">SYS-01</span>
+              <h3 class="card-title">基准锁定与本地工具链状态</h3>
+            </div>
+            <span class="badge badge-mono" id="health-status-badge">检查中</span>
+          </div>
+          <div class="health-grid" id="health-grid">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </div>
+
+        <div class="cad-card">
+          <div class="card-header compact">
+            <div class="card-title-group">
+              <span class="cad-index mono">LOG-01</span>
+              <h3 class="card-title">近期协作审计事件</h3>
+            </div>
+            <button class="btn btn-ghost btn-xs" id="btn-jump-live-stream">查看全部事件 →</button>
+          </div>
+          <div class="mini-events-list" id="overview-recent-events">
+            <div class="empty-state compact">
+              <p class="empty-desc">等待事件流…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: WORKERS & TASKS + LIVE WEBSOCKET STREAM               -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="panel-workers" role="tabpanel" aria-labelledby="tab-btn-workers">
+      <!-- Worker Fleet Section -->
+      <div class="cad-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="cad-index mono">FLEET-02</span>
+            <div>
+              <h2 class="card-title">实时校友算力节点集群（Alumni Worker Fleet）</h2>
+              <p class="card-desc">展示各校友终端的 GPU 显存、`gpt-6.3-astra` 可用性、当前认领任务与租约实时倒计时</p>
+            </div>
+          </div>
+          <div class="header-controls">
+            <span class="badge badge-mono" id="fleet-summary-badge">0 在线 / 0 总计</span>
+            <button class="btn btn-secondary btn-sm" id="btn-fleet-join">+ 接入新算力节点</button>
+          </div>
+        </div>
+        <div class="worker-grid" id="worker-grid">
+          <div class="empty-state">
+            <p class="empty-title">正在同步算力节点…</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks Table + Live WebSocket Stream Split -->
+      <div class="tasks-live-grid">
+        <div class="cad-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="cad-index mono">QUEUE-02</span>
+              <div>
+                <h2 class="card-title">分布式任务队列</h2>
+                <p class="card-desc">按阶段与状态筛选全校建模、拟合、补证、渲染与盲审任务</p>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-open-new-task">+ 新建任务</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group">
+              <select class="input-select" id="task-filter-building" aria-label="按建筑筛选">
+                <option value="">全部建筑</option>
+              </select>
+              <select class="input-select" id="task-filter-stage" aria-label="按阶段筛选">
+                <option value="">全部阶段</option>
+                <option value="evidence_scout">evidence_scout · 全网/公众号补证</option>
+                <option value="geometry_fit">geometry_fit · 点云几何拟合</option>
+                <option value="astra_model">astra_model · 6.3 Astra 建模</option>
+                <option value="diagnose_render">diagnose_render · 投影叠加诊断</option>
+                <option value="blind_critic">blind_critic · 独立盲审</option>
+                <option value="github_check">github_check · GitHub PR 检查</option>
+              </select>
+              <select class="input-select" id="task-filter-status" aria-label="按状态筛选">
+                <option value="">全部状态</option>
+                <option value="pending">待认领 (pending)</option>
+                <option value="running">运行中 (running)</option>
+                <option value="done">已完成 (done)</option>
+                <option value="failed">失败 (failed)</option>
+                <option value="blocked">已阻塞 (blocked)</option>
+              </select>
+            </div>
+            <input type="search" class="input-text filter-search" id="task-filter-search" placeholder="搜索任务 ID / 标题 / 节点…" />
+          </div>
+
+          <div class="table-wrap">
+            <table class="cad-table">
+              <thead>
+                <tr>
+                  <th>任务 / 建筑</th>
+                  <th>阶段</th>
+                  <th>状态</th>
+                  <th>认领节点 &amp; 租约</th>
+                  <th>进度 / 摘要</th>
+                  <th>更新时间</th>
+                </tr>
+              </thead>
+              <tbody id="tasks-tbody">
+                <tr><td colspan="6" class="table-empty">正在加载任务队列…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Real-Time WebSocket Event Console -->
+        <div class="cad-card live-console-card">
+          <div class="card-header compact">
+            <div class="card-title-group">
+              <span class="cad-index mono">WS-LIVE</span>
+              <div>
+                <h3 class="card-title">实时调度事件流</h3>
+                <p class="card-desc mono" id="ws-endpoint-label">/ws/live</p>
+              </div>
+            </div>
+            <div class="header-controls">
+              <button class="btn btn-ghost btn-xs" id="btn-ws-pause">暂停</button>
+              <button class="btn btn-ghost btn-xs" id="btn-ws-clear">清空</button>
+            </div>
+          </div>
+          <div class="live-log" id="live-log" role="log" aria-live="polite">
+            <div class="log-line log-muted">正在建立 /ws/live 实时事件连接…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: EVIDENCE POOL & WECHAT FEED                           -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="panel-evidence" role="tabpanel" aria-labelledby="tab-btn-evidence">
+      <!-- Action Workbench: Seed WeChat URLs + Request Evidence -->
+      <div class="evidence-workbench">
+        <form class="cad-card workbench-card" id="form-seed-urls">
+          <div class="card-header compact">
+            <div class="card-title-group">
+              <span class="cad-index mono">WX-FEED</span>
+              <div>
+                <h2 class="card-title">投喂微信公众号推文链接</h2>
+                <p class="card-desc">提交 `mp.weixin.qq.com` 或公开新闻链接，自动下载原图去重、脱敏并入池核验</p>
+              </div>
+            </div>
+          </div>
+          <div class="form-body">
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label">关联建筑（可选）</span>
+                <select class="input-select" id="seed-building-select"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">来源备注（可选）</span>
+                <input type="text" class="input-text" id="seed-note-input" placeholder="例如：莞中官微 2025 校庆航拍 / 校友篮球赛" />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">推文链接列表（每行一个 URL）</span>
+              <textarea class="input-textarea mono" id="seed-urls-textarea" rows="3" placeholder="https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDE2OQ==&mid=...&#10;https://mp.weixin.qq.com/s?__biz=MjM5MTUxMTg2MQ==&mid=..." required></textarea>
+            </label>
+            <div class="form-footer">
+              <span class="field-hint">严禁绕过验证，仅采集公开可访问图文并在本地 SHA-256 存档</span>
+              <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-seed">投喂并触发采集</button>
+            </div>
+          </div>
+        </form>
+
+        <form class="cad-card workbench-card" id="form-evidence-request">
+          <div class="card-header compact">
+            <div class="card-title-group">
+              <span class="cad-index mono">EV-REQ</span>
+              <div>
+                <h2 class="card-title">发起按需补证任务</h2>
+                <p class="card-desc">针对遮挡区域或未知立面细节，向 `evidence_scout` 派发定向全网/公众号搜证任务</p>
+              </div>
+            </div>
+          </div>
+          <div class="form-body">
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label">目标建筑 *</span>
+                <select class="input-select" id="evreq-building-select" required></select>
+              </label>
+              <label class="field">
+                <span class="field-label">目标部位 / 机位视角 *</span>
+                <input type="text" class="input-text" id="evreq-target-part" placeholder="如：体育馆单侧看台护栏转折 / 主楼南立面2F窗格" required />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">检索关键词与核验要求</span>
+              <textarea class="input-textarea" id="evreq-query" rows="3" placeholder="例如：东莞中学莞城本部 2025 主教学楼 南立面 清晰实拍，需区分2021启用后现状与历史旧照" required></textarea>
+            </label>
+            <div class="form-footer">
+              <label class="toggle-chip">
+                <input type="checkbox" id="evreq-require-level2" />
+                <span>优先尝试 Level 2 机位标定</span>
+              </label>
+              <button type="submit" class="btn btn-secondary btn-sm" id="btn-submit-evreq">派发补证任务</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Secondary Workbench: Immediate Run-Scout, Snapshot Upload & Pending Captures -->
+      <div class="evidence-workbench">
+        <div class="cad-card workbench-card">
+          <div class="card-header compact">
+            <div class="card-title-group">
+              <span class="cad-index mono">SCOUT-RUN</span>
+              <div>
+                <h2 class="card-title">即时采集与人工微信快照导入</h2>
+                <p class="card-desc">直接触发后端 <code>run-scout</code> 或上传浏览器另存的 <code>.mhtml/.html</code> 推文快照与本地实拍</p>
+              </div>
+            </div>
+          </div>
+          <div class="form-body">
+            <form id="form-run-scout" class="sub-panel-form">
+              <div class="sub-panel-title">① 即时执行 Evidence Scout（<code>POST /api/evidence/run-scout</code>）</div>
+              <div class="form-row-3">
+                <label class="field">
+                  <span class="field-label">目标建筑</span>
+                  <select class="input-select" id="scout-building-select"></select>
+                </label>
+                <label class="field">
+                  <span class="field-label">采集模式</span>
+                  <select class="input-select" id="scout-mode-select">
+                    <option value="seed">运行种子链接 (wechat_seed_urls.txt)</option>
+                    <option value="query">按关键词全网检索</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">单源上限</span>
+                  <input type="number" class="input-text mono" id="scout-limit-input" min="1" max="30" value="5" />
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label">检索关键词（关键词模式填写，种子模式可留空）</span>
+                <input type="text" class="input-text" id="scout-query-input" placeholder="例如：东莞中学 莞城本部 体育馆 连拱柱廊 2025" />
+              </label>
+              <div class="form-footer">
+                <div class="filter-group">
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="scout-use-vlm" />
+                    <span>6.3 Astra 视觉核验</span>
+                  </label>
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="scout-level2" />
+                    <span>尝试 Level 2 标定</span>
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-run-scout">立即运行采集</button>
+              </div>
+            </form>
+
+            <hr class="cad-divider" />
+
+            <form id="form-import-snapshot" class="sub-panel-form">
+              <div class="sub-panel-title">② 导入人工微信快照 / 实拍图（<code>POST /api/evidence/import-snapshot</code>）</div>
+              <div class="form-row-2">
+                <label class="field">
+                  <span class="field-label">关联建筑</span>
+                  <select class="input-select" id="snap-building-select"></select>
+                </label>
+                <label class="field">
+                  <span class="field-label">年代标注</span>
+                  <select class="input-select" id="snap-era-select">
+                    <option value="2025">2025 现状</option>
+                    <option value="historical">历史旧照 / 施工期</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label">选择文件（支持 .mhtml / .mht / .html / .jpg / .png / .webp）</span>
+                <input type="file" class="input-text" id="snap-file-input" accept=".mhtml,.mht,.html,.htm,.jpg,.jpeg,.png,.webp" required />
+              </label>
+              <div class="form-footer">
+                <div class="filter-group">
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="snap-use-vlm" />
+                    <span>6.3 Astra 视觉核验</span>
+                  </label>
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="snap-level2" />
+                    <span>尝试 Level 2 标定</span>
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-secondary btn-sm" id="btn-import-snapshot">上传并脱敏入池</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="cad-card workbench-card">
+          <div class="card-header compact">
+            <div class="card-title-group">
+              <span class="cad-index mono">WX-GATE</span>
+              <div>
+                <h2 class="card-title">微信验证拦截队列（待人工保存快照）</h2>
+                <p class="card-desc">严格合规不绕过验证码：被微信拦截的 <code>mp.weixin.qq.com</code> 推文会列于此处，浏览器打开另存为 <code>.mhtml</code> 后在左侧导入</p>
+              </div>
+            </div>
+            <div class="header-controls">
+              <span class="badge badge-mono badge-warn" id="pending-captures-badge">0 条待存</span>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-refresh-pending">刷新</button>
+            </div>
+          </div>
+          <div class="pending-captures-list" id="pending-captures-list">
+            <div class="empty-state compact">
+              <p class="empty-desc">正在检查待人工保存快照队列…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Evidence Pool Browser -->
+      <div class="cad-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="cad-index mono">POOL-03</span>
+            <div>
+              <h2 class="card-title">全网 &amp; 微信公众号实拍证据池</h2>
+              <p class="card-desc">所有实拍均经本地存档（`/api/assets/{sha256}`），区分莞城本部核验、2025 现状年代、机位标定等级与隐私脱敏状态</p>
+            </div>
+          </div>
+          <div class="header-controls">
+            <span class="badge badge-mono" id="evidence-count-badge">0 条证据</span>
+            <div class="btn-group">
+              <button class="btn btn-ghost btn-xs is-active" id="ev-view-grid">卡片</button>
+              <button class="btn btn-ghost btn-xs" id="ev-view-table">列表</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <select class="input-select" id="ev-filter-building" aria-label="按建筑筛选证据">
+              <option value="">全部建筑</option>
+            </select>
+            <select class="input-select" id="ev-filter-source" aria-label="按来源筛选">
+              <option value="">全部来源</option>
+              <option value="wechat_mp">微信公众号 (wechat_mp)</option>
+              <option value="web_search">全网检索 (web_search)</option>
+              <option value="aerial">本地航拍 (aerial)</option>
+              <option value="alumni_upload">校友实拍 (alumni_upload)</option>
+              <option value="official_doc">官方图纸/公文 (official_doc)</option>
+            </select>
+            <select class="input-select" id="ev-filter-era" aria-label="按年代筛选">
+              <option value="">全部年代</option>
+              <option value="2025">2025 现状</option>
+              <option value="historical">历史旧照</option>
+            </select>
+            <select class="input-select" id="ev-filter-level" aria-label="按标定等级筛选">
+              <option value="">全部等级</option>
+              <option value="2">Level 2 精确机位锚点</option>
+              <option value="1">Level 1 细节参考</option>
+            </select>
+            <label class="toggle-chip">
+              <input type="checkbox" id="ev-filter-verified" />
+              <span>仅看莞城本部已核验</span>
+            </label>
+          </div>
+          <input type="search" class="input-text filter-search" id="ev-filter-search" placeholder="搜索标题 / 来源 / SHA-256…" />
+        </div>
+
+        <div id="evidence-container" class="evidence-grid">
+          <div class="empty-state">
+            <p class="empty-title">正在加载证据池…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 4: SUBMISSIONS & BLIND CRITIC REVIEW GATE                -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="panel-submissions" role="tabpanel" aria-labelledby="tab-btn-submissions">
+      <div class="cad-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="cad-index mono">GATE-04</span>
+            <div>
+              <h2 class="card-title">候选版本审核与盲审闸门（Submissions &amp; Review Gate）</h2>
+              <p class="card-desc">核查 2x2 诊断投影叠加图、点云保留集残差、ΔZ 基准警告与 Blind Critic 6.3 Astra 独立盲审裁决，人工确认合入或退回</p>
+            </div>
+          </div>
+          <div class="header-controls">
+            <select class="input-select" id="sub-filter-status" aria-label="按审核状态筛选">
+              <option value="">全部状态</option>
+              <option value="pending">待审核 (pending)</option>
+              <option value="approved">已通过 (approved)</option>
+              <option value="rejected">已驳回 (rejected)</option>
+            </select>
+            <select class="input-select" id="sub-filter-building" aria-label="按建筑筛选候选版本">
+              <option value="">全部建筑</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="submissions-list" id="submissions-list">
+          <div class="empty-state">
+            <p class="empty-title">正在加载候选版本列表…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: NEW TASK                                              -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop" id="modal-new-task" role="dialog" aria-modal="true" aria-labelledby="modal-new-task-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="cad-index mono">TASK-NEW</span>
+          <h2 class="modal-title" id="modal-new-task-title">新建协作重建任务</h2>
+        </div>
+        <button class="btn btn-icon btn-ghost" data-close-modal="modal-new-task" aria-label="关闭">✕</button>
+      </div>
+      <form id="form-new-task" class="modal-body">
+        <div class="form-row-2">
+          <label class="field">
+            <span class="field-label">目标建筑 *</span>
+            <select class="input-select" id="nt-building" required></select>
+          </label>
+          <label class="field">
+            <span class="field-label">执行阶段 *</span>
+            <select class="input-select" id="nt-stage" required>
+              <option value="astra_model">astra_model · 6.3 Astra 自动建模</option>
+              <option value="evidence_scout">evidence_scout · 全网/公众号补证</option>
+              <option value="geometry_fit">geometry_fit · 点云几何拟合</option>
+              <option value="diagnose_render">diagnose_render · 2x2 投影叠加诊断</option>
+              <option value="blind_critic">blind_critic · 独立盲审复核</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span class="field-label">任务标题 *</span>
+            <input type="text" class="input-text" id="nt-title" placeholder="例如：主楼南立面二层窗格精修与投影对齐" required />
+          </label>
+          <label class="field">
+            <span class="field-label">优先级 (0-1000，数值越高越先认领)</span>
+            <select class="input-select" id="nt-priority">
+              <option value="95">P0 · 紧急阻塞 (95)</option>
+              <option value="75">P1 · 高优先 (75)</option>
+              <option value="50" selected>P2 · 标准队列 (50)</option>
+              <option value="25">P3 · 后台补充 (25)</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">任务说明与验收标准</span>
+          <textarea class="input-textarea" id="nt-description" rows="3" placeholder="说明目标构件、参考机位编号（如 18/32-37）及需保留的独立核验视角…"></textarea>
+        </label>
+        <label class="field">
+          <span class="field-label">附加参数 JSON（可选）</span>
+          <textarea class="input-textarea mono" id="nt-payload" rows="2" placeholder='{"max_iters": 3, "require_blind_critic": true}'></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-new-task">取消</button>
+          <button type="submit" class="btn btn-primary" id="btn-create-task-submit">提交入队</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: ALUMNI ONE-CLICK WORKER ONBOARDING GUIDE              -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop" id="modal-join" role="dialog" aria-modal="true" aria-labelledby="modal-join-title" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="cad-index mono">ONBOARD-CLI</span>
+          <h2 class="modal-title" id="modal-join-title">校友算力节点一键接入指南</h2>
+        </div>
+        <button class="btn btn-icon btn-ghost" data-close-modal="modal-join" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="callout callout-info">
+          <strong>安全与隔离约定：</strong>校友节点使用各自的 Codex CLI（<code>gpt-6.3-astra</code>）与只读基线快照 <code>pilot-03-5a679b9a</code>，仅按需拉取 SHA-256 资产，无须共享账号、私钥或整校原片。
+        </div>
+
+        <div class="join-config-row">
+          <label class="field">
+            <span class="field-label">节点名称（校友昵称/主机标识）</span>
+            <input type="text" class="input-text mono" id="join-worker-name" value="alumni-gpu-01" />
+          </label>
+          <label class="field">
+            <span class="field-label">当前 Hub 地址</span>
+            <input type="text" class="input-text mono" id="join-hub-url" />
+          </label>
+        </div>
+
+        <div class="code-block-card">
+          <div class="code-block-head">
+            <span>方式一 · Windows PowerShell 5.1（推荐本地 RTX 显卡校友）</span>
+            <button class="btn btn-ghost btn-xs" data-copy-target="code-ps-cmd">复制命令</button>
+          </div>
+          <pre class="code-pre mono" id="code-ps-cmd"></pre>
+        </div>
+
+        <div class="code-block-card">
+          <div class="code-block-head">
+            <span>方式二 · 直接启动 Python 校友常驻 Worker (`worker_cli.py`)</span>
+            <button class="btn btn-ghost btn-xs" data-copy-target="code-py-cmd">复制命令</button>
+          </div>
+          <pre class="code-pre mono" id="code-py-cmd"></pre>
+        </div>
+
+        <div class="code-block-card">
+          <div class="code-block-head">
+            <span>方式三 · Docker 隔离容器运行（沙箱环境）</span>
+            <button class="btn btn-ghost btn-xs" data-copy-target="code-docker-cmd">复制命令</button>
+          </div>
+          <pre class="code-pre mono" id="code-docker-cmd"></pre>
+        </div>
+
+        <div class="prereq-strip">
+          <span class="badge badge-mono">Python 3.12+</span>
+          <span class="badge badge-mono">Blender 5.3.0</span>
+          <span class="badge badge-astra">Codex CLI · gpt-6.3-astra</span>
+          <span class="badge badge-mono">Authorization: Bearer</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-join">关闭指南</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: AUTH TOKEN & HUB CONNECTION                           -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop" id="modal-auth" role="dialog" aria-modal="true" aria-labelledby="modal-auth-title" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="cad-index mono">AUTH-CFG</span>
+          <h2 class="modal-title" id="modal-auth-title">API 认证令牌与连接配置</h2>
+        </div>
+        <button class="btn btn-icon btn-ghost" data-close-modal="modal-auth" aria-label="关闭">✕</button>
+      </div>
+      <form id="form-auth" class="modal-body">
+        <p class="card-desc">若 Hub 启用了远程写操作鉴权，请填写 <code>DGZX_TOKEN</code>（仅保存在浏览器 <code>localStorage</code>，通过 <code>Authorization: Bearer</code> 发送）。本地 localhost 默认可免令牌预览。</p>
+        <label class="field">
+          <span class="field-label">Bearer Token (`DGZX_TOKEN`)</span>
+          <input type="password" class="input-text mono" id="auth-token-input" autocomplete="off" placeholder="留空则使用本地免鉴权模式" />
+        </label>
+        <label class="field">
+          <span class="field-label">审核人署名（用于审批记录）</span>
+          <input type="text" class="input-text" id="auth-reviewer-input" placeholder="例如：maint-alumnus / 莞城本部维护者" />
+        </label>
+        <label class="field">
+          <span class="field-label">Hub Base URL（默认留空即同源）</span>
+          <input type="text" class="input-text mono" id="auth-base-url-input" placeholder="留空表示当前站点，如 http://127.0.0.1:18780" />
+        </label>
+        <div class="modal-footer spread">
+          <button type="button" class="btn btn-ghost btn-danger-text" id="btn-auth-clear">清除令牌</button>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary" id="btn-auth-test">测试连接</button>
+            <button type="submit" class="btn btn-primary">保存配置</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: HIGH-RES LIGHTBOX (2x2 Diagnostics & Evidence Photos) -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop lightbox-backdrop" id="modal-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <div class="lightbox-title-wrap">
+          <span class="cad-index mono" id="lightbox-tag">ASSET</span>
+          <h2 class="lightbox-title" id="lightbox-title">图像检视器</h2>
+        </div>
+        <div class="lightbox-actions">
+          <button class="btn btn-ghost btn-xs" id="lightbox-zoom-toggle">100% 原始尺寸</button>
+          <a class="btn btn-secondary btn-xs" id="lightbox-raw-link" href="#" target="_blank" rel="noopener noreferrer">新标签打开原图</a>
+          <button class="btn btn-icon btn-ghost" data-close-modal="modal-lightbox" aria-label="关闭灯箱">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img id="lightbox-img" alt="高清诊断/实拍预览图" />
+      </div>
+      <div class="lightbox-meta mono" id="lightbox-meta"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

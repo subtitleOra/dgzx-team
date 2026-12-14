@@ -1,4 +1,4 @@
-# Only track the collaboration materials. Keep media outside this repo.
+# Only track the collaboration materials. Keep media and runtime state outside this repo.
 *
 !*/
 !/.gitignore
@@ -7,11 +7,43 @@
 !/TASKS.md
 !/AUTOMATION.md
 !/baseline.json
+!/datum.json
+!/wechat_seed_urls.txt
+!/start_hub.ps1
+!/start_worker.ps1
+!/Dockerfile.worker
 !/tools/*.py
-!/modules/*/build.py
+!/dgzx_hub/
+!/dgzx_hub/**
+!/dashboard/
+!/dashboard/**
+!/buildings/
+!/buildings/**
+!/modules/
+!/modules/**
+!/docs/
+!/docs/codex-handoff/
+!/docs/codex-handoff/**
 !/changes/*/patch.json
 !/changes/*/evidence.md
 !/.github/ISSUE_TEMPLATE/*.md
 !/.github/pull_request_template.md
 !/.github/workflows/*.yml
 !/.gitattributes
+
+# Strictly excluded runtime state, caches, binaries, and secrets (override allowlists above)
+runtime/
+private/
+**/__pycache__/
+*.pyc
+*.pyo
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.blend
+*.blend1
+*.log
+*.tmp
+.dev_token
+
